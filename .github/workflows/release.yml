@@ -15,10 +15,6 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: 1.24
-      - name: Use jsonlog token
-        run: |
-          git config --global url."https://${{ secrets.JSONLOG_ACCESS_TOKEN }}@github.com/".insteadOf "https://github.com/"
-          export GOPRIVATE=github.com/NextronSystems/*
       - name: Install dependencies
         run: |
           go mod download
@@ -28,7 +24,7 @@ jobs:
       - name: Create Plugin ZIP
         run: |
           # Create a zip file of the plugin
-          zip -r plugin.zip . --include metadata.yml --include "*.go"
+          zip -r plugin.zip . --include metadata.yml --include "*.go" --exclude "server/*"
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
