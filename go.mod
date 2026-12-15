@@ -1,4 +1,4 @@
-module github.com/thor-plugin/finding-webhook
+module github.com/thor-plugins/finding-webhook
 
 go 1.24.3
 
