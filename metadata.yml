@@ -1,6 +1,6 @@
 name: Finding Webhook Uploader
 author: Max Altgelt
-version: v1.0.0
+version: v2.0.0
 description: |
   Uploads findings to a webhook URL.
-requires_thor: v11.0.0
+requires_thor: v11.0.0-0
