@@ -25,6 +25,13 @@ Then set the URL, including the path, before you start THOR:
 export THOR_PLUGIN_FINDING_WEBHOOK_URL=http://localhost:8080/upload
 ```
 
+The example server stores each finding under its ID, so run THOR with the `--log-message-ids` flag (alias `--genid`).
+Without this flag, THOR 11 sends findings without an ID. The server then answers with status 500 and logs `finding ID is empty, cannot store finding`,
+and the plugin logs `Failed to upload finding STATUS_CODE: 500`.
+
+This requirement comes from the `finding-store` package that the example server uses, not from the plugin.
+Your own receiver may not need the flag.
+
 ## Upgrading from v1.0.0
 
 v1.0.0 does not load in current THOR 11 builds.
